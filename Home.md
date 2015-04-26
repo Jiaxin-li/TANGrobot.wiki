@@ -1,4 +1,7 @@
 Welcome to the TANGrobot wiki!
+This project partly use OpenDaVINCI - Open Source Development Architecture for Networked Cyber-Physical System Infrastructures.
+For further information please see www.christianberger.net/opendavinci.
+
 # Overview
 The provided development and simulation environment is used to simulate robot movements and sensor data like camera, ultra sonic, and infrared sensors. Furthermore, it allows the development and experiments with algorithmic concepts in combination with the simulation environment.
  All components mentioned below should be in the $installation folder /bin:
@@ -14,7 +17,6 @@ Download and install Ubuntu (in this case 14.04 LTS) and install its latest pack
    $sudo apt-get update
    $sudo apt-get upgrade
    $sudo apt-get dist-upgrade
-
    $sudo apt-get install dkms
 Install OpenCV library:
 follow http://docs.opencv.org/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation  
