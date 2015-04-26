@@ -1,4 +1,13 @@
 Welcome to the TANGrobot wiki!
+# Overview
+The provided development and simulation environment is used to simulate robot movements and sensor data like camera, ultra sonic, and infrared sensors. Furthermore, it allows the development and experiments with algorithmic concepts in combination with the simulation environment.
+ All components mentioned below should be in the $installation folder /bin:
+supercomponent: This component creates a UDP-multicast session which is used to exchange data (called Container) and provides the configuration data to all running components.
+camgen: This component is used to provide a virtual camera source.
+irus: This component provides distance data from virtualized ultra sonic and infrared sensors.
+vehicle: This is the core component to simulate the vehicle movements which influence in turn the virtualized sensor data mentioned above.
+
+The simulation environment bases on a scenario model provided in an SCNX file (cf. folder Scenarios).
 # Compiling
 Download and install Ubuntu (in this case 14.04 LTS) and install its latest package updates:
 
@@ -7,7 +16,8 @@ Download and install Ubuntu (in this case 14.04 LTS) and install its latest pack
    $sudo apt-get dist-upgrade
 
    $sudo apt-get install dkms
-  
+Install OpenCV library:
+follow http://docs.opencv.org/doc/tutorials/introduction/linux_install/linux_install.html#linux-installation  
 Install development packages for sources:
 
    $sudo apt-get install build-essential cmake git
@@ -61,4 +71,24 @@ Install the binaries, libraries, and header files to /opt/odv:
    $make install
 
 # Running
-manually
+## Manually driving
+Edit ./scripts/manually.sh file, change the path to the install binary path (eg./opt/odv/bin)
+
+Run the modified script.
+
+You can double-click on EnvironmentViewer and change the camera to EgoCar. The camera is now in the vehicle-following mode.
+
+Start the component Controller in cockpit. Click on the button "NOT sending" to activate the vehicle control. Now, click in the lower part of the widget where you see the textual representation of the data structure "VehicleControl". Now, you can use your cursor keys to control the vehicle manually: With cursor up/down, you can increase and decrease the desired speed value for the car; with cursor left/right, you can steer to the left and to the right. In cockpit, you can directly see the values, which are send from cockpit to vehicle.
+
+The steering values are sent in radians; maximum steering wheel angle to the left is ~26° and to the right ~25°.
+
+## Automatic Control
+Edit ./scripts/autodrive.sh file, change the path to the install binary path (eg./opt/odv/bin)
+
+Run the modified script.
+
+You should see the vehicle turning slowly to the right. Now, you can start developing and experimenting with your control algorithm design in the source code for Driver. In the source file, you will find code examples how to read the distance values from the ultra sonic/infrared sensors, how to read data which is sent from lanedetector.
+
+# Recompile
+### NOTICE: 
+It is very important to recompile the project after each time when you changed your algorithm and code, by just simply run the recompile.sh script, otherwise the result won't change!  
