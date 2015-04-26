@@ -1,7 +1,7 @@
 Welcome to the TANGrobot wiki!
 This project partly use OpenDaVINCI - Open Source Development Architecture for Networked Cyber-Physical System Infrastructures.
 For further information please see www.christianberger.net/opendavinci.
-
+![overview](https://cloud.githubusercontent.com/assets/6660076/7339575/4c14508a-ec74-11e4-999f-05954d5ee58a.png)
 # Overview
 The provided development and simulation environment is used to simulate robot movements and sensor data like camera, ultra sonic, and infrared sensors. Furthermore, it allows the development and experiments with algorithmic concepts in combination with the simulation environment.
  All components mentioned below should be in the $installation folder /bin:
